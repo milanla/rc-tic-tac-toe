@@ -1,4 +1,4 @@
-# rc-tic-tac-toe
+# Tic Tac Toe Challenge
 
 A two-player Tic Tac Toe game in plain HTML, SCSS and vanilla JavaScript (ES modules). There's no framework and no bundler. The only build step is compiling SCSS to CSS.
 
@@ -55,20 +55,3 @@ click a cell → handleCellClick(index) → makeMove(state, index) → new state
 3 | 4 | 5
 6 | 7 | 8
 ```
-
-## Design decisions
-
-- **Rules and rendering are separate.** `game.js` never touches the DOM, and `ui.js` never decides a rule. The rules are easy to test, and a computer opponent can reuse them.
-- **State is replaced, not mutated.** `makeMove` copies the board and returns a new state object, so the previous state is still there to compare against (for example, to detect "a win just happened") or to keep for undo.
-- **Illegal moves are ignored.** A move on a taken cell, or after the game is over, returns the same state unchanged. Clicking a taken cell is normal user behavior, not an error, so the game simply doesn't respond. The UI doesn't have to block these moves, because `makeMove` checks them itself.
-- **Wins are checked before draws.** A move that fills the last cell and completes a line is a win, not a draw.
-- **The UI is redrawn from state on every change.** This is simpler than updating individual cells, and the screen can't get out of sync with the state.
-- **Theming uses design tokens.** Colors, spacing and radii are CSS custom properties on `:root`. Components only reference tokens, so a new theme is just one block of overrides.
-
-## What I'd add next
-
-- A computer opponent: random move → take a win → block a win → prefer center and corners → minimax
-- Score tracking across games, with the starting player alternating
-- Undo and move history (easy, since every state is kept)
-- A larger board (NxN, K-in-a-row) with generated win lines
-- Keyboard play and better screen-reader labels
