@@ -1,0 +1,31 @@
+@import 'colors.scss';
+
+:root {
+  // Color tokens
+  --color-bg: #{$color-blue};
+  --color-game-board-bg: #{$color-red};
+  --color-game-grid-bg: #{$color-yellow};
+  --color-game-cell-bg: #{$color-red};
+  --color-game-cell-text: #{$color-yellow};
+  --color-game-cell-win-bg: #{$color-blue};
+  --color-title: #{$color-red};
+  --color-title-accent: #{$color-yellow};
+  --color-text: #{$color-yellow};
+  --color-text-hover: #{$color-brown};
+
+  // Spacing tokens
+  --space-unit: 1rem;
+  --space-1: calc(var(--space-unit) * 1); // 8px
+  --space-2: calc(var(--space-unit) * 2); // 16px
+  --space-3: calc(var(--space-unit) * 3); // 24px
+  --space-4: calc(var(--space-unit) * 4); // 32px
+  --space-5: calc(var(--space-unit) * 5); // 40px
+  --space-6: calc(var(--space-unit) * 6); // 48px
+
+  // Border radius tokens
+  --border-radius-md: 2rem;
+  --border-radius-lg: 3rem;
+
+  // Game tokens
+  --game-grid-size: 96px;
+}

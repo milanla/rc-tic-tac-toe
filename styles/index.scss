@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&display=swap');
+@import 'tokens';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: 'Roboto Mono', monospace;
+  font-size: 50%;
+  color: var(--color-text);
+}
+
+body {
+  background-color: var(--color-bg);
+  font-size: 2rem;
+  height: 100vh;
+  display: grid;
+  place-content: center;
+  gap: var(--space-3);
+  position: relative;
+}
+
+h1 {
+  color: var(--color-title);
+  font-size: 6rem;
+  text-align: center;
+
+  span {
+    color: var(--color-title-accent);
+  }
+}
+
+.game-container {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.game-status-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.game-restart-button {
+  border: none;
+  background-color: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 2rem;
+
+  &:hover {
+    color: var(--color-text-hover);
+  }
+}
+
+.game-board {
+  background-color: var(--color-game-board-bg);
+  border-radius: var(--border-radius-lg);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, var(--game-grid-size));
+  gap: 0.5rem;
+  margin: var(--space-3);
+  background-color: var(--color-game-grid-bg);
+  border-radius: var(--border-radius-md);
+}
+
+.game-cell {
+  background-color: var(--color-game-cell-bg);
+  border: none;
+  color: var(--color-game-cell-text);
+  display: grid;
+  place-content: center;
+  width: var(--game-grid-size);
+  height: var(--game-grid-size);
+  font-size: 4rem;
+  cursor: pointer;
+
+  &--win {
+    background-color: var(--color-game-cell-win-bg);
+  }
+}
