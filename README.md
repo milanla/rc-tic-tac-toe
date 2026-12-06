@@ -1,5 +1,6 @@
 # Tic Tac Toe Challenge
 
+https://milanla.github.io/rc-tic-tac-toe/
 A two-player Tic Tac Toe game in plain HTML, SCSS and vanilla JavaScript (ES modules). There's no framework and no bundler. The only build step is compiling SCSS to CSS.
 
 ## Running it
