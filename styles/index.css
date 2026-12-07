@@ -8,8 +8,8 @@
   --color-game-cell-win-bg: rgb(165, 188, 214);
   --color-title: rgb(77, 14, 18);
   --color-title-accent: rgb(245, 239, 198);
-  --color-text: rgb(245, 239, 198);
-  --color-text-hover: rgb(74, 46, 39);
+  --color-text: rgb(74, 46, 39);
+  --color-text-hover: rgb(35, 24, 21);
   --space-unit: 1rem;
   --space-1: calc(var(--space-unit) * 1);
   --space-2: calc(var(--space-unit) * 2);
@@ -37,7 +37,7 @@ html {
 body {
   background-color: var(--color-bg);
   font-size: 2rem;
-  height: 100vh;
+  height: 100dvh;
   display: grid;
   place-content: center;
   gap: var(--space-3);
@@ -69,7 +69,7 @@ h1 span {
   background-color: transparent;
   color: var(--color-text);
   cursor: pointer;
-  font-family: "Roboto Mono", monospace;
+  font: inherit;
   font-size: 2rem;
 }
 .game-restart-button:hover {

@@ -1,4 +1,4 @@
-@use 'colors.scss';
+@use 'colors' as *;
 
 :root {
   // Color tokens
@@ -10,8 +10,8 @@
   --color-game-cell-win-bg: #{$color-blue};
   --color-title: #{$color-red};
   --color-title-accent: #{$color-yellow};
-  --color-text: #{$color-yellow};
-  --color-text-hover: #{$color-brown};
+  --color-text: #{$color-brown};
+  --color-text-hover: #{$color-dark-brown};
 
   // Spacing tokens
   --space-unit: 1rem;
