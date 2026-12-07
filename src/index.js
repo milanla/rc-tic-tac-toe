@@ -2,7 +2,7 @@ import { initBoard, onReset, render } from "./ui.js"
 import { initGame, makeMove } from "./game.js"
 
 let state = initGame()
-const jsConfetti = new JSConfetti()
+const jsConfetti = typeof JSConfetti !== "undefined" ? new JSConfetti() : null
 
 const handleCellClick = (index) => {
 	state = makeMove(state, index)
