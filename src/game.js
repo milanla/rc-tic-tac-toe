@@ -33,7 +33,14 @@ export const findWinner = (board) => {
 }
 
 export const makeMove = (state, index) => {
-	if (state.board[index] !== null || state.winner !== null || state.isDraw) {
+	const indexOutOfBounds = index < 0 || index >= state.board.length
+
+	if (
+		indexOutOfBounds ||
+		state.board[index] !== null ||
+		state.winner !== null ||
+		state.isDraw
+	) {
 		return state // Invalid move, return the current state unchanged
 	}
 
@@ -41,10 +48,16 @@ export const makeMove = (state, index) => {
 	newBoard[index] = state.currentPlayer
 	const winner = findWinner(newBoard)
 	const isDraw = !winner && newBoard.every((cell) => cell !== null)
+	const nextPlayer =
+		!winner && !isDraw
+			? state.currentPlayer === X
+				? O
+				: X
+			: state.currentPlayer
 
 	return {
 		board: newBoard,
-		currentPlayer: state.currentPlayer === X ? O : X,
+		currentPlayer: nextPlayer,
 		winner: winner ? winner.winner : null,
 		winningLine: winner ? winner.winningLine : null,
 		isDraw: isDraw,
