@@ -6,6 +6,7 @@
   --color-game-cell-bg: rgb(77, 14, 18);
   --color-game-cell-text: rgb(245, 239, 198);
   --color-game-cell-win-bg: rgb(165, 188, 214);
+  --color-game-cell-win-text: rgb(77, 14, 18);
   --color-title: rgb(77, 14, 18);
   --color-title-accent: rgb(245, 239, 198);
   --color-text: rgb(74, 46, 39);
@@ -103,4 +104,5 @@ h1 span {
 }
 .game-cell--win {
   background-color: var(--color-game-cell-win-bg);
+  color: var(--color-game-cell-win-text);
 }/*# sourceMappingURL=index.css.map */
