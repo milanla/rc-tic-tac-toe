@@ -16,7 +16,7 @@ export const onReset = (handler) => {
 	resetButton.addEventListener("click", handler)
 }
 
-export const render = (state, jsConfetti) => {
+export const render = (state) => {
 	// Update the game board UI based on the current state
 	// get board cells
 	const cells = document.querySelectorAll(".game-cell")
@@ -30,14 +30,6 @@ export const render = (state, jsConfetti) => {
 		}
 	})
 
-	// Trigger confetti if there's a winner
-	if (state.winner) {
-		jsConfetti.addConfetti({
-			emojis: ["🎉"],
-			emojiSize: 50,
-		})
-	}
-
 	// Update the status text
 	const statusTextElement = document.querySelector(".game-status")
 	statusTextElement.textContent = statusText(state)
@@ -45,7 +37,7 @@ export const render = (state, jsConfetti) => {
 
 export const statusText = (state) => {
 	if (state.winner) {
-		return `${state.winner} wins! 🎉`
+		return `${state.winner} wins!`
 	} else if (state.isDraw) {
 		return "It's a draw! 🤝"
 	} else {

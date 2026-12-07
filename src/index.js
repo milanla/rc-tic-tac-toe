@@ -6,15 +6,25 @@ const jsConfetti = new JSConfetti()
 
 const handleCellClick = (index) => {
 	state = makeMove(state, index)
-	render(state, jsConfetti)
+	render(state)
+
+	// Trigger confetti if there's a winner
+	if (jsConfetti && state.winner) {
+		jsConfetti.addConfetti({
+			emojis: ["🎉"],
+		})
+	}
 }
 
 const handleReset = () => {
+	if (jsConfetti) {
+		jsConfetti.clearCanvas()
+	}
+
 	state = initGame()
-	render(state, jsConfetti)
-	jsConfetti.clearCanvas()
+	render(state)
 }
 
 initBoard(handleCellClick)
 onReset(handleReset)
-render(state, jsConfetti)
+render(state)
