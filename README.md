@@ -2,6 +2,8 @@
 
 A two-player Tic Tac Toe game in plain HTML, SCSS and vanilla JavaScript (ES modules). There's no framework and no bundler. The only build step is compiling SCSS to CSS.
 
+https://milanla.github.io/rc-tic-tac-toe/
+
 ## Running it
 
 ES modules don't load from `file://`, so serve the folder:
